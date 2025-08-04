@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>你的IP和位置</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f0f0f0;
+      text-align: center;
+      padding-top: 100px;
+    }
+    .card {
+      display: inline-block;
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+    h1 {
+      margin-bottom: 30px;
+    }
+    p {
+      font-size: 18px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>欢迎访问！</h1>
+    <p id="ip">IP 地址：加载中...</p>
+    <p id="location">位置：加载中...</p>
+  </div>
+
+  <script>
+    fetch('https://ipapi.co/json/')
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById('ip').textContent = `IP 地址：${data.ip}`;
+        document.getElementById('location').textContent = `位置：${data.country_name} ${data.region} ${data.city}`;
+      })
+      .catch(error => {
+        document.getElementById('ip').textContent = `IP 地址：无法获取`;
+        document.getElementById('location').textContent = `位置：无法获取`;
+        console.error("获取IP失败：", error);
+      });
+  </script>
+</body>
+</html>
